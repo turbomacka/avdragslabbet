@@ -124,11 +124,12 @@ upp till 100 000 kr, 21 % däröver.
 | T4 | 2 | 5 000 000 | 3 % | 150 000 | 75 000 | **45 000** (22 500 ×2) |
 | T5 | 1 | 0 | 4 % | 0 | 0 | **0** + LÅST (inget bolån) |
 
-> **Kapitalinkomst-utökning:** ditt formulär har `kapitalinkomst` och
+> **ISK/KF-utökning:** formuläret har `Kapital på ISK eller KF` och
 > `övriga kapitalutgifter`. Om koden räknar netto­underskott
-> = ränta + övriga kapitalutgifter − kapitalinkomster, gäller:
-> T3 med kapitalinkomst 80 000 ⇒ netto 200 000 ⇒ per person 100 000 ⇒ **60 000**.
-> Verifiera om koden nettar kapitalinkomst eller (som docs MVP) ignorerar den.
+> = ränta + övriga kapitalutgifter − ISK/KF-schablonintäkt − andra kapitalinkomster, gäller:
+> 350 000 kr ISK/KF för en vuxen ⇒ (350 000 − 300 000) × 3,55 % = 1 775 kr schablonintäkt.
+> En vuxen med 1 000 000 kr bolån @ 4 % får då 40 000 − 1 775 = 38 225 kr kapitalunderskott
+> och **11 467,50 kr** ränteavdrag.
 
 ---
 

@@ -67,6 +67,16 @@ If a value cannot be confirmed against a primary source, the rule must be flagge
   - Underskott = sum of capital expenses minus capital income
 - Retrieved: May 2026
 
+### ISK/KF schablon for capital-netting
+
+- Primary: https://www.skatteverket.se/foretag/skatterochavdrag/beloppochprocent/2026.106.1522bf3f19aea8075ba3294.html
+- Confirmed values for income year 2026:
+  - 300 000 SEK tax-free base for combined ISK, capital insurance and PEPP savings
+  - 3.55 % schablonintäkt rate
+  - 30 % capital tax rate, giving 1.065 % effective tax above the tax-free base
+- Model use: the UI input "Kapital på ISK eller KF" is treated as household capital base and converted to schablonintäkt for ränteavdragets kapitalnetto. Full ISK/KF declaration mechanics remain outside MVP.
+- Retrieved: 2026-06-05
+
 ### Jobbskatteavdrag
 
 - Primary: Skatteverket, teknisk beskrivning av skattetabeller 2026 (SKV 433): https://skatteverket.se/download/18.1522bf3f19aea8075ba55c/1766385913260/teknisk-beskrivning-skv-433-2026-utgava-36.pdf
@@ -241,7 +251,7 @@ The following must be verified before public launch. List grows and shrinks as w
 - [x] Skatteverket calculator reference captures for all ten reference groups in `src/data/reference_cases/captureBacklog.ts`
 - [ ] Remaining occupation median salary preset from SCB lönestatistik: industriarbetare monthly salary or a verified conversion convention from hourly wage
 - [ ] Reseavdrag changes for 2026 (beloppsgräns from 11 000 to 15 000 SEK noted but not in MVP scope)
-- [ ] ISK schablonskatt 2026 (1,065 %) and 300 000 SEK grundavdrag — list under omissions
+- [x] ISK/KF schablon 2026 for ränteavdrag capital-netting: 3.55 % schablonintäkt, 30 % tax, 300 000 SEK tax-free base per adult
 
 ## Disclaimers shown to users
 

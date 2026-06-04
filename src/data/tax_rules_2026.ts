@@ -12,6 +12,12 @@ const skatteverketSkattereduktioner = {
   url: "https://www.skatteverket.se/privat/skatter/arbeteochinkomst/skattereduktioner.4.3810a01c150939e893f1a17e.html"
 };
 
+const skatteverketBelopp2026 = {
+  name: "Skatteverket: Belopp och procent inkomstår 2026",
+  retrievedAt: "2026-06-05",
+  url: "https://www.skatteverket.se/foretag/skatterochavdrag/beloppochprocent/2026.106.1522bf3f19aea8075ba3294.html"
+};
+
 export const taxRules2026 = {
   version: "2026",
   effectiveFrom: "2026-01-01",
@@ -212,6 +218,36 @@ export const taxRules2026 = {
       },
       verificationStatus: "verified",
       notes: "Capital deficit above 100,000 SEK gives 21 percent tax reduction."
+    },
+    {
+      id: "iskKf.taxFreeCapitalBase.perPerson",
+      value: 300000,
+      unit: "SEK",
+      effectiveFrom: "2026-01-01",
+      effectiveTo: null,
+      source: skatteverketBelopp2026,
+      verificationStatus: "verified",
+      notes: "Tax-free base for combined ISK, capital insurance and PEPP savings for income year 2026."
+    },
+    {
+      id: "iskKf.schablonintaktRate",
+      value: "0.0355",
+      unit: "percentage",
+      effectiveFrom: "2026-01-01",
+      effectiveTo: null,
+      source: skatteverketBelopp2026,
+      verificationStatus: "verified",
+      notes: "Schablonintäkt for income year 2026 is 3.55 percent of the capital base above the tax-free base."
+    },
+    {
+      id: "iskKf.capitalTaxRate",
+      value: "0.30",
+      unit: "percentage",
+      effectiveFrom: "2026-01-01",
+      effectiveTo: null,
+      source: skatteverketBelopp2026,
+      verificationStatus: "verified",
+      notes: "Capital income tax is 30 percent; effective 2026 tax is 1.065 percent above the tax-free base."
     },
     {
       id: "stateIncomeTax.threshold",

@@ -100,6 +100,35 @@ describe("calculateScenario", () => {
     expect(result.annualEmploymentIncome.toString()).toBe("600000");
   });
 
+  it("uses ISK/KF schablon income when calculating the interest deduction", () => {
+    const withoutIskKf = calculateScenario(
+      {
+        ...baseScenario,
+        mortgageAmountSek: 1000000
+      },
+      taxRules2026
+    );
+    const withIskKf = calculateScenario(
+      {
+        ...baseScenario,
+        iskKfCapitalSek: 350000,
+        mortgageAmountSek: 1000000
+      },
+      taxRules2026
+    );
+    const withoutInterest = withoutIskKf.reductions.find(
+      (reduction) => reduction.ruleId === "capitalDeficit"
+    );
+    const withInterest = withIskKf.reductions.find(
+      (reduction) => reduction.ruleId === "capitalDeficit"
+    );
+
+    expect(withInterest?.breakdown.iskKfSchablonintakt.toString()).toBe("1775");
+    expect(withInterest?.calculatedBeforeTaxCapacityLimit.lt(
+      withoutInterest?.calculatedBeforeTaxCapacityLimit ?? 0
+    )).toBe(true);
+  });
+
   it("requires one monthly income per adult when separate incomes are provided", () => {
     expect(() =>
       calculateScenario(

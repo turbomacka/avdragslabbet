@@ -37,6 +37,7 @@ export type ScenarioInput = {
   mortgageAmountSek: Decimal.Value;
   mortgageInterestRate: Decimal.Value;
   propertyAssessmentValueSek: Decimal.Value;
+  iskKfCapitalSek?: Decimal.Value;
   otherCapitalExpensesSek: Decimal.Value;
   annualCapitalIncomeSek: Decimal.Value;
   rotLabourCostSek: Decimal.Value;
@@ -140,6 +141,7 @@ export function calculateScenario(
     {
       annualCapitalIncome: scenario.annualCapitalIncomeSek,
       interestRate: scenario.mortgageInterestRate,
+      iskKfCapital: scenario.iskKfCapitalSek ?? 0,
       mortgageAmount: scenario.mortgageAmountSek,
       otherCapitalExpenses: scenario.otherCapitalExpensesSek
     },

@@ -32,6 +32,7 @@ type NumericScenarioField =
   | "availableInvestableCapitalSek"
   | "batteryCostSek"
   | "chargingPointCostSek"
+  | "iskKfCapitalSek"
   | "mortgageAmountSek"
   | "mortgageInterestRate"
   | "otherCapitalExpensesSek"
@@ -436,13 +437,14 @@ function ScenarioEditor({
 
           <fieldset className="advanced-group">
             <legend>{t("editor.groupCapital")}</legend>
+            <p className="field-help">{t("editor.groupCapitalHelp")}</p>
             <div className="input-grid">
               <NumberInput
-                field="annualCapitalIncomeSek"
-                labelKey="editor.capitalIncome"
+                field="iskKfCapitalSek"
+                labelKey="editor.iskKfCapital"
                 onChange={onNumberChange}
-                step={1000}
-                value={scenario.annualCapitalIncomeSek}
+                step={10000}
+                value={scenario.iskKfCapitalSek ?? 0}
               />
               <NumberInput
                 field="otherCapitalExpensesSek"
@@ -456,6 +458,7 @@ function ScenarioEditor({
 
           <fieldset className="advanced-group">
             <legend>{t("editor.groupInvestments")}</legend>
+            <p className="field-help">{t("editor.groupInvestmentsHelp")}</p>
             <div className="input-grid">
               <NumberInput
                 field="qualifiedInvestmentSek"

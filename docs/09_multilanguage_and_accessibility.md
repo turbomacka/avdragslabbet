@@ -50,7 +50,7 @@ Short explanation:
 "En skattereduktion för räntekostnader, beräknad på underskott av kapital."
 
 Detailed explanation:
-"Beräkningen är förenklad och antar att ifyllda värden täcker räntekostnader och kapitalinkomster. Kapitalinkomster (utdelningar, räntor utanför ISK, vinster) minskar underskottet."
+"Beräkningen är förenklad och antar att ifyllda värden täcker räntekostnader, andra kapitalutgifter och kapital på ISK/KF. Kapital på ISK/KF räknas om till schablonintäkt som minskar underskottet."
 
 ## Translation architecture
 

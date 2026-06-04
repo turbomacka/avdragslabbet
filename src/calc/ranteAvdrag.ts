@@ -6,7 +6,11 @@ import {
   getRuleDecimal,
   getStrictestVerificationStatus
 } from "./rules";
-import type { AuditEntry, ReductionResult } from "./types";
+import {
+  getIskKfAuditConstants,
+  iskKfSchablon
+} from "./iskKfSchablon";
+import type { AuditConstant, AuditEntry, ReductionResult } from "./types";
 
 const ruleIds = [
   "capitalDeficit.breakpoint.perPerson",
@@ -24,12 +28,27 @@ export type InterestHouseholdInput = {
   interestRate: Decimal.Value;
   otherCapitalExpenses?: Decimal.Value;
   annualCapitalIncome?: Decimal.Value;
+  iskKfCapital?: Decimal.Value;
 };
 
 export type InterestBreakdown = {
   deficit: Decimal;
   lowerTierReduction: Decimal;
   upperTierReduction: Decimal;
+  annualCapitalIncome: Decimal;
+  iskKfCapital: Decimal;
+  iskKfSchablonintakt: Decimal;
+  iskKfTax: Decimal;
+};
+
+type InterestAuditContext = {
+  annualCapitalIncome?: Decimal;
+  auditConstants?: AuditConstant[];
+  iskKfCapital?: Decimal;
+  iskKfSchablonintakt?: Decimal;
+  iskKfTax?: Decimal;
+  mortgageInterest?: Decimal;
+  otherCapitalExpenses?: Decimal;
 };
 
 export function kapitalUnderskott(
@@ -49,7 +68,8 @@ export function kapitalUnderskott(
 
 export function ranteAvdrag(
   personalCapitalDeficit: Decimal.Value,
-  ruleSet: RuleSet
+  ruleSet: RuleSet,
+  auditContext: InterestAuditContext = {}
 ): ReductionResult<InterestBreakdown> {
   const deficit = nonNegativeSek(personalCapitalDeficit);
   const breakpoint = getRuleDecimal(ruleSet, "capitalDeficit.breakpoint.perPerson");
@@ -64,13 +84,24 @@ export function ranteAvdrag(
   return {
     assumptions: ["assumption.interest.netCapitalDeficit"],
     auditEntries: buildAuditEntries(ruleSet, {
+      annualCapitalIncome: auditContext.annualCapitalIncome ?? zeroSek(),
+      auditConstants: auditContext.auditConstants ?? [],
       calculated,
       deficit,
+      iskKfCapital: auditContext.iskKfCapital ?? zeroSek(),
+      iskKfSchablonintakt: auditContext.iskKfSchablonintakt ?? zeroSek(),
+      iskKfTax: auditContext.iskKfTax ?? zeroSek(),
       lowerTierReduction,
+      mortgageInterest: auditContext.mortgageInterest ?? zeroSek(),
+      otherCapitalExpenses: auditContext.otherCapitalExpenses ?? zeroSek(),
       upperTierReduction
     }),
     breakdown: {
+      annualCapitalIncome: auditContext.annualCapitalIncome ?? zeroSek(),
       deficit,
+      iskKfCapital: auditContext.iskKfCapital ?? zeroSek(),
+      iskKfSchablonintakt: auditContext.iskKfSchablonintakt ?? zeroSek(),
+      iskKfTax: auditContext.iskKfTax ?? zeroSek(),
       lowerTierReduction,
       upperTierReduction
     },
@@ -98,10 +129,17 @@ export function ranteAvdragForHousehold(
   const interestRate = toSekDecimal(input.interestRate);
   const mortgageInterest = mortgageAmount.times(interestRate);
   const otherCapitalExpenses = nonNegativeSek(input.otherCapitalExpenses ?? 0);
-  const capitalIncome = nonNegativeSek(input.annualCapitalIncome ?? 0);
+  const otherAnnualCapitalIncome = nonNegativeSek(input.annualCapitalIncome ?? 0);
+  const iskKf = iskKfSchablon(input.iskKfCapital ?? 0, validatedAdults, ruleSet);
+  const capitalIncome = otherAnnualCapitalIncome.plus(iskKf.schablonintakt);
   const interestShares = splitEqually(mortgageInterest, validatedAdults);
   const otherExpenseShares = splitEqually(otherCapitalExpenses, validatedAdults);
   const capitalIncomeShares = splitEqually(capitalIncome, validatedAdults);
+  const otherAnnualCapitalIncomeShares = splitEqually(otherAnnualCapitalIncome, validatedAdults);
+  const iskKfCapitalShares = splitEqually(iskKf.capital, validatedAdults);
+  const iskKfSchablonShares = splitEqually(iskKf.schablonintakt, validatedAdults);
+  const iskKfTaxShares = splitEqually(iskKf.tax, validatedAdults);
+  const auditConstants = iskKf.capital.greaterThan(0) ? getIskKfAuditConstants(ruleSet) : [];
   const reductions = interestShares.map((mortgageInterestShare, index) => {
     const deficit = kapitalUnderskott(
       mortgageInterestShare,
@@ -109,18 +147,41 @@ export function ranteAvdragForHousehold(
       capitalIncomeShares[index]
     ).deficit;
 
-    return ranteAvdrag(deficit, ruleSet);
+    return ranteAvdrag(deficit, ruleSet, {
+      annualCapitalIncome: otherAnnualCapitalIncomeShares[index],
+      auditConstants,
+      iskKfCapital: iskKfCapitalShares[index],
+      iskKfSchablonintakt: iskKfSchablonShares[index],
+      iskKfTax: iskKfTaxShares[index],
+      mortgageInterest: mortgageInterestShare,
+      otherCapitalExpenses: otherExpenseShares[index]
+    });
   });
   const calculated = sumSek(reductions.map((reduction) => reduction.calculatedBeforeTaxCapacityLimit));
   const deficit = sumSek(reductions.map((reduction) => reduction.breakdown.deficit));
+  const annualCapitalIncome = sumSek(reductions.map((reduction) => reduction.breakdown.annualCapitalIncome));
+  const iskKfCapital = sumSek(reductions.map((reduction) => reduction.breakdown.iskKfCapital));
+  const iskKfSchablonintakt = sumSek(
+    reductions.map((reduction) => reduction.breakdown.iskKfSchablonintakt)
+  );
+  const iskKfTax = sumSek(reductions.map((reduction) => reduction.breakdown.iskKfTax));
   const lowerTierReduction = sumSek(reductions.map((reduction) => reduction.breakdown.lowerTierReduction));
   const upperTierReduction = sumSek(reductions.map((reduction) => reduction.breakdown.upperTierReduction));
   const locked = mortgageAmount.equals(0) && otherCapitalExpenses.equals(0);
+  const assumptions = [
+    "assumption.interest.equalSplit",
+    "assumption.interest.netCapitalDeficit",
+    ...(iskKf.capital.greaterThan(0) ? ["assumption.interest.iskKfSchablon"] : [])
+  ];
   const baseResult = {
-    assumptions: ["assumption.interest.equalSplit", "assumption.interest.netCapitalDeficit"],
+    assumptions,
     auditEntries: reductions.flatMap((reduction) => reduction.auditEntries),
     breakdown: {
+      annualCapitalIncome,
       deficit,
+      iskKfCapital,
+      iskKfSchablonintakt,
+      iskKfTax,
       lowerTierReduction,
       upperTierReduction
     },
@@ -163,18 +224,34 @@ function validateAdults(adults: number) {
 function buildAuditEntries(
   ruleSet: RuleSet,
   input: {
+    annualCapitalIncome: Decimal;
+    auditConstants: AuditConstant[];
     deficit: Decimal;
+    iskKfCapital: Decimal;
+    iskKfSchablonintakt: Decimal;
+    iskKfTax: Decimal;
     lowerTierReduction: Decimal;
+    mortgageInterest: Decimal;
+    otherCapitalExpenses: Decimal;
     upperTierReduction: Decimal;
     calculated: Decimal;
   }
 ): AuditEntry[] {
   return [
     {
-      constants: ruleIds.map((ruleId) => getRuleAuditConstant(ruleSet, ruleId)),
+      constants: [
+        ...ruleIds.map((ruleId) => getRuleAuditConstant(ruleSet, ruleId)),
+        ...input.auditConstants
+      ],
       finalContribution: input.calculated,
       inputs: {
-        capitalDeficit: input.deficit.toString()
+        annualCapitalIncome: input.annualCapitalIncome.toString(),
+        capitalDeficit: input.deficit.toString(),
+        iskKfCapital: input.iskKfCapital.toString(),
+        iskKfSchablonintakt: input.iskKfSchablonintakt.toString(),
+        iskKfTax: input.iskKfTax.toString(),
+        mortgageInterest: input.mortgageInterest.toString(),
+        otherCapitalExpenses: input.otherCapitalExpenses.toString()
       },
       intermediateResult: input.lowerTierReduction.plus(input.upperTierReduction),
       positionInReductionOrder: 7,

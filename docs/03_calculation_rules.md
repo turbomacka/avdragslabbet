@@ -294,7 +294,8 @@ Test cases:
 This was the area where the v1 specification was weakest. The correct rule:
 
 - The 30 % / 21 % brytpunkt applies to the **total kapitalunderskott**, not to mortgage interest alone.
-- Kapitalunderskott = capital expenses (mortgage interest, other interest expenses, deductible capital losses) − capital income (interest received, dividends, realized capital gains from non-ISK accounts).
+- Kapitalunderskott = capital expenses (mortgage interest, other interest expenses, deductible capital losses) − capital income.
+- In the public UI, "Kapital på ISK eller KF" is converted to 2026 schablonintäkt before it is netted against the deficit: taxable base = max(household ISK/KF capital − 300 000 SEK × adults, 0), schablonintäkt = taxable base × 3.55 %. The corresponding effective tax is 1.065 %, but the MVP uses the schablonintäkt for capital-deficit netting rather than modelling a complete capital-tax return.
 - The brytpunkt at 100 000 SEK is per person.
 - 30 % skattereduktion on underskott up to 100 000 SEK per person.
 - 21 % skattereduktion on the part of underskott exceeding 100 000 SEK per person.
@@ -304,17 +305,18 @@ Implication: a household with significant capital income has a smaller capital d
 
 Splitting between adults: by default, mortgage interest is reported by the person who has paid it. The MVP should split equally between adults if the property is jointly owned and not otherwise specified, but expose a slider for non-50/50 splits.
 
-Source: https://www.skatteverket.se/privat/skatter/arbeteochinkomst/underskottavkapital.4.10cbb69314111c2d94ba38b.html and 65 kap. 9 § IL
+Source: https://www.skatteverket.se/privat/skatter/arbeteochinkomst/underskottavkapital.4.10cbb69314111c2d94ba38b.html, https://www.skatteverket.se/foretag/skatterochavdrag/beloppochprocent/2026.106.1522bf3f19aea8075ba3294.html and 65 kap. 9 § IL
 
 Display warning:
 
-"Ränteavdraget beräknas på underskottet av kapital, inte enbart på räntekostnaden. Kapitalinkomster (mottagen ränta, utdelningar, vinster utanför ISK) minskar underskottet och därmed avdraget."
+"Ränteavdraget beräknas på underskottet av kapital, inte enbart på räntekostnaden. Kapital på ISK/KF räknas som schablonintäkt i modellen och minskar underskottet tillsammans med andra kapitalinkomster."
 
 Test cases:
 
 - 3 000 000 SEK mortgage @ 4 %, split between 2 adults, no other capital income → 120 000 SEK interest → 60 000 SEK per person → 30 % × 60 000 = 18 000 SEK per person, household total 36 000 SEK
 - 7 000 000 SEK mortgage @ 4 %, split between 2 adults, no other capital income → 280 000 SEK interest → 140 000 SEK per person → (30 % × 100 000) + (21 % × 40 000) = 30 000 + 8 400 = 38 400 SEK per person, household total 76 800 SEK
 - Same as above with 20 000 SEK capital income per person → underskott 120 000 SEK per person → (30 % × 100 000) + (21 % × 20 000) = 30 000 + 4 200 = 34 200 SEK per person, household total 68 400 SEK
+- Single adult, 1 000 000 SEK mortgage @ 4 %, 350 000 SEK ISK/KF capital → 40 000 SEK interest − ((350 000 − 300 000) × 3.55 %) = 38 225 SEK deficit → 30 % × 38 225 = 11 467.50 SEK
 - Single adult, 3 000 000 SEK mortgage @ 4 %, no capital income → 120 000 SEK interest, 30 % × 100 000 + 21 % × 20 000 = 30 000 + 4 200 = 34 200 SEK
 - Same household, but renter, mortgage 0 → 0 SEK (locked)
 
@@ -349,7 +351,7 @@ These mechanisms are **not** part of the MVP calculation engine but are mentione
 
 - Bostadsbidrag, bostadstillägg, försörjningsstöd, barnbidrag (these mostly help lower-income households and excluding them would skew the picture)
 - 3:12-reglerna (closely-held company dividend rules) — quantitatively the largest deduction-like mechanism in Sweden
-- ISK och kapitalförsäkring schablonskatt (1.065 % for 2026, with new 300 000 SEK grundavdrag from 2026)
+- Full ISK/KF declaration logic beyond the simplified schablon input used in ränteavdraget
 - Reseavdrag (changed for 2026 — beloppsgräns höjd från 11 000 till 15 000 kr)
 - Tjänstepensionsavdrag (limited but exists for self-employed)
 - Avdrag för dubbel bosättning, tjänsteresor, hemmakontor

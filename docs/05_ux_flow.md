@@ -50,7 +50,8 @@ Expert mode may include:
 - exact monthly income per adult
 - mortgage amount and split between adults
 - interest rate
-- capital income (interest received, dividends, capital gains)
+- capital on ISK/KF, converted to 2026 schablonintäkt
+- other capital expenses
 - investment amount
 - ROT/RUT split
 - green technology investment per category

@@ -48,6 +48,26 @@ describe("ranteAvdrag", () => {
     expectSek(result.calculatedBeforeTaxCapacityLimit, expected);
   });
 
+  it("nets ISK/KF deemed income against capital deficit", () => {
+    const result = ranteAvdragForHousehold(
+      { interestRate: "0.04", iskKfCapital: 350000, mortgageAmount: 1000000 },
+      taxRules2026,
+      1
+    );
+
+    expectSek(result.breakdown.iskKfSchablonintakt, 1775);
+    expectSek(result.breakdown.deficit, 38225);
+    expectSek(result.calculatedBeforeTaxCapacityLimit, 11467.5);
+    expect(result.assumptions).toContain("assumption.interest.iskKfSchablon");
+    expect(result.auditEntries[0]?.constants.map((constant) => constant.name)).toEqual(
+      expect.arrayContaining([
+        "iskKf.taxFreeCapitalBase.perPerson",
+        "iskKf.schablonintaktRate",
+        "iskKf.capitalTaxRate"
+      ])
+    );
+  });
+
   it("locks household interest deduction when no interest cost exists", () => {
     const result = ranteAvdragForHousehold(
       { annualCapitalIncome: 0, interestRate: "0.04", mortgageAmount: 0 },
@@ -76,6 +96,33 @@ describe("ranteAvdrag", () => {
           );
           const highResult = ranteAvdragForHousehold(
             { annualCapitalIncome: highIncome, interestRate: "0.04", mortgageAmount },
+            taxRules2026,
+            1
+          );
+
+          expect(highResult.calculatedBeforeTaxCapacityLimit.lte(lowResult.calculatedBeforeTaxCapacityLimit)).toBe(true);
+        }
+      ),
+      { numRuns: 1000 }
+    );
+  });
+
+  it("does not increase when ISK/KF capital increases", () => {
+    fc.assert(
+      fc.property(
+        fc.integer({ min: 0, max: 10000000 }),
+        fc.integer({ min: 0, max: 5000000 }),
+        fc.integer({ min: 0, max: 5000000 }),
+        (mortgageAmount, firstCapital, secondCapital) => {
+          const lowCapital = Math.min(firstCapital, secondCapital);
+          const highCapital = Math.max(firstCapital, secondCapital);
+          const lowResult = ranteAvdragForHousehold(
+            { interestRate: "0.04", iskKfCapital: lowCapital, mortgageAmount },
+            taxRules2026,
+            1
+          );
+          const highResult = ranteAvdragForHousehold(
+            { interestRate: "0.04", iskKfCapital: highCapital, mortgageAmount },
             taxRules2026,
             1
           );

@@ -77,12 +77,13 @@ This is where the most material exclusions live.
 
 ### ISK och kapitalförsäkring — schablonskatt
 
-- Phase: Phase 2
+- Status: partially modelled in MVP for ränteavdragets kapitalnetto
 - Direction: Anyone with investable capital
 - Complexity: Medium
 - Pedagogical weight: Very high — directly relevant to the capital-dependent support narrative
 - 2026 parameters: schablonintäkt 3,55 %, skatt 30 % på schablon → 1,065 %, grundavdrag 300 000 SEK per person from 2026
-- Note: comparing 1,065 % schablonskatt to ~25–30 % reavinstskatt on traditional aktiedepå is a strong pedagogical case for "the system rewards holding capital"
+- MVP scope: the app lets the user enter "Kapital på ISK eller KF" and converts it to schablonintäkt when calculating underskott av kapital/ränteavdrag. It does not yet show ISK/KF as its own tax card or compare it with aktiedepå.
+- Remaining note: comparing 1,065 % schablonskatt to ~25–30 % reavinstskatt on traditional aktiedepå remains a strong Phase 2 pedagogical case for "the system rewards holding capital".
 
 ### Tjänstepensionsavdrag
 
@@ -211,7 +212,7 @@ The list is also linked from the assumptions page in a categorized table so user
 
 In rough order of pedagogical value relative to implementation cost:
 
-1. ISK schablonskatt (highest pedagogical value for the central question)
+1. Full ISK/KF tax card and comparison against aktiedepå (highest pedagogical value for the central question)
 2. Bostadsbidrag (rebalances the picture toward lower incomes)
 3. Reseavdrag (rebalances toward commuters)
 4. Barnbidrag (small effort, real picture-rebalancing)

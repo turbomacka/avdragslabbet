@@ -6,7 +6,7 @@ The MVP is not a legal tax calculator and must not be presented as one. It is a 
 
 Even within its pedagogical scope, the MVP makes the following deliberate simplifications. Each is labelled `simplified` in the rule files and the UI:
 
-- **Underskott av kapital** — only mortgage interest and user-supplied capital income are considered. Other capital expenses (interest on student loans below 100 000 SEK income, etc.) and complex capital-gain offsets are ignored.
+- **Underskott av kapital** — mortgage interest, other user-supplied capital expenses, legacy capital income and a simplified ISK/KF schablon input are considered. Complex capital-gain offsets and detailed ISK/KF declaration mechanics are ignored.
 - **Jobbskatteavdrag for self-employed** — only employment income is modelled. Aktiv näringsinkomst from enskild firma works similarly but is not separately tested.
 - **Sjuk- och aktivitetsersättning skattereduktion** — not modelled (the user is assumed to have arbetsinkomst).
 - **A-kassa skattereduktion** — not modelled (assumed user is employed).
@@ -33,7 +33,7 @@ Excluding these systematically understates support that reaches lower-income hou
 ### Capital and investment
 
 - 3:12-reglerna (closely-held company dividend rules) — quantitatively the largest deduction-like mechanism in Sweden
-- ISK och kapitalförsäkring schablonskatt (1,065 % for 2026, with 300 000 SEK grundavdrag from 2026)
+- Full ISK/KF declaration mechanics beyond the simplified schablon input used in ränteavdraget
 - State property tax and special property categories as extra tax capacity for reductions
 - Skogsavdrag, betalningsplaner
 - Tjänstepensionsavdrag (limited; mostly for self-employed)
@@ -75,7 +75,7 @@ The "Statsministerlön" preset has been removed (see decision log). It is replac
 
 - [x] Förvärvsinkomstavdraget is in MVP scope because it affects tax capacity before household supports.
 - [ ] Should reseavdraget be in MVP scope? It is highly relevant to the "who benefits from deductions" question (commuting bilpendlare in suburbs) but adds significant complexity.
-- [ ] Should ISK schablonskatt be modelled? Strong pedagogical relevance for the capital-and-investment narrative.
+- [x] Should ISK schablonskatt be modelled? Basic 2026 schablon impact is now modelled for ränteavdragets kapitalnetto. Full ISK/KF declaration mechanics remain outside MVP.
 - [ ] What is the threshold for marking a result `unverified` vs `simplified`? Suggested: `simplified` requires that the simplification is documented and the simplified result is still correct given its stated assumptions. `unverified` means the value has no primary source confirmation at all.
 
 ## What this MVP is not

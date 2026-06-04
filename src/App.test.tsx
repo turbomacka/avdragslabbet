@@ -127,7 +127,9 @@ describe("App", () => {
     expect(container?.textContent).toContain("Investeraravdrag");
     expect(container?.textContent).toContain("Boende och lån");
     expect(container?.textContent).toContain("Tjänster i hemmet");
-    expect(container?.textContent).toContain("Investeringar");
+    expect(container?.textContent).toContain("Företagsinvesteringar");
+    expect(container?.textContent).toContain("Kapital på ISK eller KF");
+    expect(container?.textContent).toContain("Vanligt fondsparande, ISK/KF och aktier på depå räknas inte här.");
 
     const workDriverButton = Array.from(container?.querySelectorAll("button") ?? []).find(
       (button) => button.textContent?.includes("Arbete och inkomst")
