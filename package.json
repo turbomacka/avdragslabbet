@@ -1,0 +1,46 @@
+{
+  "name": "avdragslabbet",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Swedish civic-information web app for comparing tax reductions across households.",
+  "scripts": {
+    "dev": "node ./node_modules/vite/bin/vite.js",
+    "build": "node ./node_modules/npm-run-all2/bin/run-s/index.js typecheck build:vite",
+    "build:vite": "node ./node_modules/vite/bin/vite.js build",
+    "typecheck": "node ./node_modules/typescript/bin/tsc -b",
+    "test": "node ./node_modules/vitest/vitest.mjs run",
+    "test:watch": "node ./node_modules/vitest/vitest.mjs",
+    "test:reference": "node ./node_modules/vitest/vitest.mjs run src/data/reference_cases",
+    "capture:skatteverket": "node ./scripts/capture-skatteverket-references.mjs",
+    "test:cross": "node ./node_modules/vitest/vitest.mjs run src/calc/crossValidation.test.ts",
+    "test:i18n": "node ./node_modules/vitest/vitest.mjs run src/i18n",
+    "e2e": "playwright test",
+    "lint": "node ./node_modules/eslint/bin/eslint.js ."
+  },
+  "dependencies": {
+    "decimal.js": "^10.6.0",
+    "react": "^19.2.6",
+    "react-dom": "^19.2.6"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.2",
+    "@playwright/test": "^1.60.0",
+    "@types/react": "^19.2.7",
+    "@types/react-dom": "^19.2.3",
+    "@vitejs/plugin-react": "^5.1.2",
+    "eslint": "^9.39.2",
+    "eslint-plugin-react-hooks": "^7.0.1",
+    "eslint-plugin-react-refresh": "^0.4.24",
+    "fast-check": "^4.4.0",
+    "jsdom": "^27.3.0",
+    "npm-run-all2": "^8.0.4",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.50.0",
+    "vite": "^7.2.7",
+    "vitest": "^4.0.16"
+  },
+  "engines": {
+    "node": ">=20.19.0"
+  }
+}
