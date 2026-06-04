@@ -43,7 +43,7 @@ inte docs, men noterar det så ni inte blir förvirrade:
      även om de inte är publikt valbara ännu.
 
 2. **Exempelnamn skiljer sig.** Din UI har *Egen situation, Mediansvensken, Arbetslös i
-   hyresrätt, Lärarpar i villa, Maxade avdrag*. Docs listar andra presetnamn. Facit nedan
+   hyresrätt, Gifta akademiker i villa, Maxade avdrag*. Docs listar andra presetnamn. Facit nedan
    använder **dina** namn.
 
 ---
@@ -204,7 +204,7 @@ arbetsinkomst.
   resten **outnyttjat** + **varning** fyras av.
 - Inget belopp får visa NaN/undefined/tomt/negativt. "0 kr" ska alltid ha en förklaring.
 
-### 5.2 Lärarpar i villa
+### 5.2 Gifta akademiker i villa
 **Antagna indata** (⚠ bekräfta presetlönen mot SCB): 2 vuxna ~37 000 kr/mån vardera,
 villa, bolån 3 000 000 @ 4 %, ROT 60 000, RUT 40 000, solceller 100 000, investering 0.
 

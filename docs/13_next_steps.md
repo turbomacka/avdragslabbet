@@ -55,7 +55,7 @@ Build calculation modules with unit tests AND property tests AND reference cases
 ### Block 5: UI and presets
 
 1. Single active scenario as default landing — done
-2. Preset browser with Mediansvensken, arbetslös hyresrätt, lärarpar i villa, and maxade avdrag — done
+2. Preset browser with Mediansvensken, arbetslös hyresrätt, gifta akademiker i villa, and maxade avdrag — done
 3. Pedagogical preset cards with income, housing, and short interpretation — done
 4. Scenario editor with core fields first and separate adult incomes for two-adult households — done
 5. Result cards with locked/unlocked status — done

@@ -182,7 +182,7 @@ Test full scenario calculations against pre-recorded results:
 3. High-income high-capital villa household
 4. Household with high theoretical reductions but insufficient tax capacity
 5. Same household in three different kommuner
-6. Preset snapshot results for Mediansvensken, Arbetslös i hyresrätt, Lärarpar i villa, and Maxade avdrag
+6. Preset snapshot results for Mediansvensken, Arbetslös i hyresrätt, Gifta akademiker i villa, and Maxade avdrag
 
 ## UI tests
 

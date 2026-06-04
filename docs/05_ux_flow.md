@@ -29,7 +29,7 @@
 
 One active scenario is visible by default, with preset cards above it. This is the central interaction and must not be hidden behind a click.
 
-The active scenario defaults to "Egen situation" so users can immediately edit values. Preset cards include Mediansvensken, Arbetslös i hyresrätt, Lärarpar i villa, and Maxade avdrag.
+The active scenario defaults to "Egen situation" so users can immediately edit values. Preset cards include Mediansvensken, Arbetslös i hyresrätt, Gifta akademiker i villa, and Maxade avdrag.
 
 A selected preset loads into the same editable scenario. Any manual change switches the label back to "Egen situation".
 

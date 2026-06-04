@@ -778,7 +778,7 @@ Tier 3 parts:
   grundavdrag, jobbskatteavdrag, total final tax — captured from Skatteverkets räknesnurra with same inputs
 ```
 
-### 11.2 Lärarpar i villa, modest mortgage
+### 11.2 Gifta akademiker i villa, modest mortgage
 
 ```
 Inputs:

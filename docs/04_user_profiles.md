@@ -64,7 +64,7 @@ This preset should be the default startup state. It represents the statistical r
 - no green technology eligibility
 - no investor deduction
 
-### Lärarpar i villa
+### Gifta akademiker i villa
 
 - 2 adults
 - house
@@ -104,7 +104,7 @@ The app should include ready-made examples, presented as cards that load into on
 
 1. Mediansvensken
 2. Arbetslös i hyresrätt
-3. Lärarpar i villa
+3. Gifta akademiker i villa
 4. Maxade avdrag
 5. Egen situation
 

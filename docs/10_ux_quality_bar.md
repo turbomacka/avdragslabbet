@@ -35,7 +35,7 @@ The app opens with ready-made examples and one active editable scenario. This is
 
 Default active state: Egen situation.
 
-The user can load Mediansvensken, Arbetslös i hyresrätt, Lärarpar i villa, or Maxade avdrag into the active scenario, then change values directly.
+The user can load Mediansvensken, Arbetslös i hyresrätt, Gifta akademiker i villa, or Maxade avdrag into the active scenario, then change values directly.
 
 ### 2. Guided mode
 
@@ -72,7 +72,7 @@ Start with presets:
 
 - Mediansvensken
 - Arbetslös i hyresrätt
-- Lärarpar i villa
+- Gifta akademiker i villa
 - Maxade avdrag
 - Egen situation
 - Företagarpar med kapital
