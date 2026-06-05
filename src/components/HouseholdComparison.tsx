@@ -233,14 +233,6 @@ export function HouseholdComparison({ onOpenAudit }: HouseholdComparisonProps) {
         />
       </div>
 
-      <aside className="launch-blocker">
-        <strong>{t("prelaunch.blockedTitle")}</strong>
-        <ul>
-          {result.blockedPublicReleaseReasons.map((reason) => (
-            <li key={reason}>{t(reason)}</li>
-          ))}
-        </ul>
-      </aside>
     </section>
   );
 }

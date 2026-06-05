@@ -205,9 +205,4 @@ describe("calculateScenario", () => {
     expect(investor?.unusedAmount.toString()).toBe("15000");
   });
 
-  it("keeps public release blocked while full Skatteverket reference cases are missing", () => {
-    const result = calculateScenario(baseScenario, taxRules2026);
-
-    expect(result.blockedPublicReleaseReasons).toContain("blocked.referenceCases.notCapturedForAllScenarioFields");
-  });
 });

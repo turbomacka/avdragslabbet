@@ -73,7 +73,6 @@ export type CalculationResult = {
   totalUnusedReduction: Decimal;
   auditEntries: AuditEntry[];
   warnings: string[];
-  blockedPublicReleaseReasons: string[];
 };
 
 const orderedReductionCategories: Record<string, ReductionCategory> = {
@@ -223,9 +222,6 @@ export function calculateScenario(
   return {
     annualEmploymentIncome,
     auditEntries,
-    blockedPublicReleaseReasons: [
-      "blocked.referenceCases.notCapturedForAllScenarioFields"
-    ],
     municipality,
     reductionOrder,
     reductions,
@@ -235,10 +231,7 @@ export function calculateScenario(
     totalGeneratedReduction,
     totalUnusedReduction,
     totalUsableReduction,
-    warnings: [
-      ...reductionOrder.warnings,
-      "warning.scenario.publicLaunchBlockedUntilReferenceCases"
-    ]
+    warnings: reductionOrder.warnings
   };
 }
 

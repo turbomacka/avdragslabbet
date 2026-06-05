@@ -509,7 +509,6 @@ h2 {
 }
 
 .capacity-warning,
-.launch-blocker,
 .capacity-ok {
   border: 1px solid #b8871d;
   border-radius: 8px;
@@ -830,13 +829,6 @@ h2 {
   margin-top: 0.35rem;
   border-radius: 999px;
   background: var(--warning);
-}
-
-.launch-blocker ul {
-  display: grid;
-  gap: 0.35rem;
-  margin: 0.5rem 0 0;
-  padding-inline-start: 1.2rem;
 }
 
 .sources-page {
