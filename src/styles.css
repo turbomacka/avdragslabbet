@@ -879,6 +879,10 @@ h2 {
   font-weight: 700;
 }
 
+.omissions-title {
+  margin: 0;
+}
+
 .omissions-grid {
   display: grid;
   gap: 1rem;

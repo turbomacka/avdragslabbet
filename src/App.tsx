@@ -115,6 +115,7 @@ export function App() {
               </ul>
             </section>
             <p className="honesty-disclosure">{t("sources.disclosure")}</p>
+            <h2 className="omissions-title">{t("sources.omissionsLabel")}</h2>
             <div className="omissions-grid" aria-label={t("sources.omissionsLabel")}>
               {omissionSections.map((section) => (
                 <article key={section.titleKey}>

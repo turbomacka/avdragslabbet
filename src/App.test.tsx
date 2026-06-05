@@ -182,6 +182,10 @@ describe("App", () => {
     });
 
     expect(container?.textContent).toContain("Verifierade primärkällor");
+    expect(container?.textContent).toContain("Avgränsningar i den här versionen");
+    expect(container?.textContent).toContain("Fler avdrag och stöd finns");
+    expect(container?.textContent).toContain("Modellen är avgränsad");
+    expect(container?.textContent).not.toContain("MVP");
     expect(container?.textContent).toContain("SCB: kommunala skattesatser 2026");
     expect(container?.textContent).toContain("3:12-regler för fåmansföretag");
     expect(container?.textContent).toContain("Statlig fastighetsskatt");

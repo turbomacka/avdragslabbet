@@ -253,5 +253,7 @@ test.describe('8. Assumptions', () => {
   test('does not claim to show the whole tax/support system', async ({ page }) => {
     const text = (await page.locator('main').innerText()).toLowerCase();
     expect(text).not.toMatch(/hela (skatte|stöd)systemet/);
+    expect(text).not.toContain('mvp');
+    await expect(page.getByText(/fler avdrag och stöd finns/i)).toBeVisible();
   });
 });
