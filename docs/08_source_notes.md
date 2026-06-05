@@ -29,6 +29,7 @@ If a value cannot be confirmed against a primary source, the rule must be flagge
   - RUT 50 % of labour cost
   - Combined cap 75 000 SEK per person per year
   - ROT sub-cap 50 000 SEK per person per year
+- App input is eligible labour cost before tax reduction. Material, travel and equipment rental are not included.
 - Retrieved: May 2026
 
 ### Grön teknik

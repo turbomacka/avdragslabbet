@@ -198,6 +198,8 @@ Verified for 2026:
 
 - ROT: 30 % of labour cost (material is not eligible)
 - RUT: 50 % of labour cost
+- UI input is eligible labour cost before tax reduction, paid/purchased during the income year. Users must not enter the tax reduction amount itself.
+- Material, travel, equipment rental and other non-labour costs are excluded from the input.
 - Per-person cap: 75 000 SEK combined ROT+RUT
 - Per-person sub-cap: 50 000 SEK ROT
 - Two-adult household: each adult has their own ceiling, so up to 150 000 SEK combined, of which up to 100 000 SEK ROT
@@ -210,7 +212,7 @@ Source: https://www.skatteverket.se/privat/fastigheterochbostad/rotarbeteochruta
 
 Display warning when relevant:
 
-"ROT/RUT-beräkningen i denna app antar att den ifyllda kostnaden är ren arbetskostnad. Material, resor och maskinhyra är inte avdragsgilla."
+"Fyll i arbetskostnaden före avdrag. Appen räknar själv ut ROT/RUT-beloppet. Material, resor och maskinhyra ska inte tas med."
 
 Test cases:
 

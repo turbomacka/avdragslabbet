@@ -56,7 +56,7 @@ se avsnitt 2.)
 
 ### 1.1 ROT/RUT
 
-Modell: ROT 30 % av arbetskostnad, RUT 50 %. ROT-tak 50 000 kr/person.
+Modell: användaren fyller i arbetskostnad före avdrag, inte själva avdraget. ROT 30 % av arbetskostnad, RUT 50 %. ROT-tak 50 000 kr/person.
 Kombinerat ROT+RUT-tak 75 000 kr/person. Två vuxna ⇒ dubbla tak (hushållstak
 ROT = 50 000 × antal vuxna, kombinerat = 75 000 × antal vuxna).
 

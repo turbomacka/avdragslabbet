@@ -412,9 +412,11 @@ function ScenarioEditor({
 
           <fieldset className="advanced-group">
             <legend>{t("editor.groupHomeServices")}</legend>
+            <p className="field-help">{t("editor.groupHomeServicesHelp")}</p>
             <div className="input-grid">
               <NumberInput
                 field="rotLabourCostSek"
+                helpKey="editor.rotHelp"
                 labelKey="editor.rot"
                 onChange={onNumberChange}
                 step={1000}
@@ -422,6 +424,7 @@ function ScenarioEditor({
               />
               <NumberInput
                 field="rutLabourCostSek"
+                helpKey="editor.rutHelp"
                 labelKey="editor.rut"
                 onChange={onNumberChange}
                 step={1000}

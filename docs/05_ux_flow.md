@@ -53,7 +53,7 @@ Expert mode may include:
 - capital on ISK/KF, converted to 2026 schablonintäkt
 - other capital expenses
 - investment amount
-- ROT/RUT split
+- ROT/RUT eligible labour cost before tax reduction
 - green technology investment per category
 - municipality selection
 - tax assumptions

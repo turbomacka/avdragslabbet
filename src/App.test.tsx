@@ -117,6 +117,9 @@ describe("App", () => {
     expect(container?.textContent).toContain("Vad ingår i totalbeloppet");
     expect(container?.textContent).toContain("Det driver totalbeloppet");
     expect(container?.textContent).toContain("Arbete och inkomst");
+    expect(container?.textContent).toContain("ROT-arbetskostnad före avdrag");
+    expect(container?.textContent).toContain("RUT-arbetskostnad före avdrag");
+    expect(container?.textContent).toContain("Ta inte med material, resor eller själva avdragsbeloppet.");
     expect(container?.textContent).toContain("Beräknat före skatteutrymme");
     expect(container?.textContent).toContain("Outnyttjat belopp");
     expect(container?.textContent).toContain("Allmän pensionsavgift");

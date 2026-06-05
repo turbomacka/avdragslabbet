@@ -50,7 +50,7 @@ If any of these constants is later found to be wrong, every Tier 1 test built on
 
 Function: `rotRut(rotLabourCost, rutLabourCost, perPersonContext, ruleSet) → ReductionResult`
 
-All inputs in SEK. Assume sufficient tax capacity unless otherwise stated. "Per person" means a single-adult household; "two adults" doubles the ceilings (50 000 kr ROT each, 75 000 kr combined each).
+All inputs in SEK are eligible labour cost before tax reduction, not the reduction amount itself. Material, travel and equipment rental are excluded. Assume sufficient tax capacity unless otherwise stated. "Per person" means a single-adult household; "two adults" doubles the ceilings (50 000 kr ROT each, 75 000 kr combined each).
 
 ### 1.1 Pure ROT, under cap
 
