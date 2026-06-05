@@ -32,7 +32,6 @@ type NumericScenarioField =
   | "availableInvestableCapitalSek"
   | "batteryCostSek"
   | "chargingPointCostSek"
-  | "iskKfCapitalSek"
   | "mortgageAmountSek"
   | "mortgageInterestRate"
   | "otherCapitalExpensesSek"
@@ -112,13 +111,19 @@ export function HouseholdComparison({ onOpenAudit }: HouseholdComparisonProps) {
     setActivePresetId("custom");
     setScenario((current) => {
       const currentIncomes = getAdultMonthlyIncomes(current);
+      const currentIskKfCapital = getAdultIskKfCapital(current);
       const nextIncomes = Array.from(
         { length: adults },
         (_, index) => currentIncomes[index] ?? currentIncomes[0] ?? 0
       );
+      const nextIskKfCapital = Array.from(
+        { length: adults },
+        (_, index) => currentIskKfCapital[index] ?? 0
+      );
 
       return {
         ...current,
+        adultIskKfCapitalSek: nextIskKfCapital,
         adultMonthlyIncomesSek: nextIncomes,
         adults,
         labelKey: "preset.custom"
@@ -139,6 +144,25 @@ export function HouseholdComparison({ onOpenAudit }: HouseholdComparisonProps) {
       return {
         ...current,
         adultMonthlyIncomesSek: incomes,
+        labelKey: "preset.custom"
+      };
+    });
+  };
+
+  const updateAdultIskKfCapital = (adultIndex: number, value: string) => {
+    if (value === "") {
+      return;
+    }
+
+    setActivePresetId("custom");
+    setScenario((current) => {
+      const capital = getAdultIskKfCapital(current);
+      capital[adultIndex] = Number(value);
+
+      return {
+        ...current,
+        adultIskKfCapitalSek: capital,
+        iskKfCapitalSek: capital.reduce((sum, amount) => sum + amount, 0),
         labelKey: "preset.custom"
       };
     });
@@ -191,7 +215,9 @@ export function HouseholdComparison({ onOpenAudit }: HouseholdComparisonProps) {
           editor={
             <ScenarioEditor
               adultIncomes={getAdultMonthlyIncomes(scenario)}
+              adultIskKfCapitals={getAdultIskKfCapital(scenario)}
               municipalities={municipalities}
+              onAdultIskKfCapitalChange={updateAdultIskKfCapital}
               onAdultIncomeChange={updateAdultIncome}
               onAdultsChange={setAdults}
               onBooleanChange={(field, checked) => updateScenario({ [field]: checked })}
@@ -266,7 +292,9 @@ function PresetCard({
 
 function ScenarioEditor({
   adultIncomes,
+  adultIskKfCapitals,
   municipalities,
+  onAdultIskKfCapitalChange,
   onAdultIncomeChange,
   onAdultsChange,
   onBooleanChange,
@@ -276,7 +304,9 @@ function ScenarioEditor({
   scenario
 }: {
   adultIncomes: number[];
+  adultIskKfCapitals: number[];
   municipalities: Municipality2026[];
+  onAdultIskKfCapitalChange: (adultIndex: number, value: string) => void;
   onAdultIncomeChange: (adultIndex: number, value: string) => void;
   onAdultsChange: (adults: 1 | 2) => void;
   onBooleanChange: (field: "existingSolar", checked: boolean) => void;
@@ -402,9 +432,11 @@ function ScenarioEditor({
 
           <fieldset className="advanced-group">
             <legend>{t("editor.groupGreenTech")}</legend>
+            <p className="field-help">{t("editor.groupGreenTechHelp")}</p>
             <div className="input-grid">
               <NumberInput
                 field="solarCostSek"
+                helpKey="editor.solarHelp"
                 labelKey="editor.solar"
                 onChange={onNumberChange}
                 step={1000}
@@ -412,6 +444,7 @@ function ScenarioEditor({
               />
               <NumberInput
                 field="batteryCostSek"
+                helpKey="editor.batteryHelp"
                 labelKey="editor.battery"
                 onChange={onNumberChange}
                 step={1000}
@@ -419,6 +452,7 @@ function ScenarioEditor({
               />
               <NumberInput
                 field="chargingPointCostSek"
+                helpKey="editor.chargingPointHelp"
                 labelKey="editor.chargingPoint"
                 onChange={onNumberChange}
                 step={1000}
@@ -431,6 +465,7 @@ function ScenarioEditor({
                   type="checkbox"
                 />
                 <span>{t("editor.existingSolar")}</span>
+                <small>{t("editor.existingSolarHelp")}</small>
               </label>
             </div>
           </fieldset>
@@ -439,15 +474,28 @@ function ScenarioEditor({
             <legend>{t("editor.groupCapital")}</legend>
             <p className="field-help">{t("editor.groupCapitalHelp")}</p>
             <div className="input-grid">
-              <NumberInput
-                field="iskKfCapitalSek"
-                labelKey="editor.iskKfCapital"
-                onChange={onNumberChange}
-                step={10000}
-                value={scenario.iskKfCapitalSek ?? 0}
-              />
+              {adultIskKfCapitals.map((capital, index) => (
+                <label key={index === 0 ? "isk-kf-adult-1" : "isk-kf-adult-2"}>
+                  <span>
+                    {adultIskKfCapitals.length === 1
+                      ? t("editor.iskKfCapital")
+                      : index === 0
+                        ? t("editor.iskKfCapitalAdult1")
+                        : t("editor.iskKfCapitalAdult2")}
+                  </span>
+                  <input
+                    min={0}
+                    onChange={(event) => onAdultIskKfCapitalChange(index, event.target.value)}
+                    step={10000}
+                    type="number"
+                    value={String(capital)}
+                  />
+                  <small>{t("editor.iskKfCapitalHelp")}</small>
+                </label>
+              ))}
               <NumberInput
                 field="otherCapitalExpensesSek"
+                helpKey="editor.otherCapitalExpensesHelp"
                 labelKey="editor.otherCapitalExpenses"
                 onChange={onNumberChange}
                 step={1000}
@@ -462,6 +510,7 @@ function ScenarioEditor({
             <div className="input-grid">
               <NumberInput
                 field="qualifiedInvestmentSek"
+                helpKey="editor.investmentHelp"
                 labelKey="editor.investment"
                 onChange={onNumberChange}
                 step={10000}
@@ -469,6 +518,7 @@ function ScenarioEditor({
               />
               <NumberInput
                 field="availableInvestableCapitalSek"
+                helpKey="editor.availableCapitalHelp"
                 labelKey="editor.availableCapital"
                 onChange={onNumberChange}
                 step={10000}
@@ -484,12 +534,14 @@ function ScenarioEditor({
 
 function NumberInput({
   field,
+  helpKey,
   labelKey,
   onChange,
   step,
   value
 }: {
   field: NumericScenarioField;
+  helpKey?: TranslationKey;
   labelKey: TranslationKey;
   onChange: (field: NumericScenarioField, value: string) => void;
   step: number | string;
@@ -507,6 +559,7 @@ function NumberInput({
         type="number"
         value={String(value)}
       />
+      {helpKey ? <small>{t(helpKey)}</small> : null}
     </label>
   );
 }
@@ -792,6 +845,17 @@ function getAdultMonthlyIncomes(scenario: ScenarioInput) {
   return Array.from({ length: scenario.adults }, () =>
     Number(scenario.monthlyEmploymentIncomeSek ?? 0)
   );
+}
+
+function getAdultIskKfCapital(scenario: ScenarioInput) {
+  if (scenario.adultIskKfCapitalSek?.length === scenario.adults) {
+    return scenario.adultIskKfCapitalSek.map((capital) => Number(capital));
+  }
+
+  const householdCapital = Number(scenario.iskKfCapitalSek ?? 0);
+  const evenShare = householdCapital / scenario.adults;
+
+  return Array.from({ length: scenario.adults }, () => evenShare);
 }
 
 function formatMonthlyIncome(

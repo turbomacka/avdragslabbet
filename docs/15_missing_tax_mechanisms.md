@@ -82,7 +82,7 @@ This is where the most material exclusions live.
 - Complexity: Medium
 - Pedagogical weight: Very high — directly relevant to the capital-dependent support narrative
 - 2026 parameters: schablonintäkt 3,55 %, skatt 30 % på schablon → 1,065 %, grundavdrag 300 000 SEK per person from 2026
-- MVP scope: the app lets the user enter "Kapital på ISK eller KF" and converts it to schablonintäkt when calculating underskott av kapital/ränteavdrag. It does not yet show ISK/KF as its own tax card or compare it with aktiedepå.
+- MVP scope: the app lets the user enter "Kapital på ISK eller KF" per adult and converts it to net schablonintäkt when calculating underskott av kapital/ränteavdrag. It does not yet show ISK/KF as its own tax card or compare it with aktiedepå.
 - Remaining note: comparing 1,065 % schablonskatt to ~25–30 % reavinstskatt on traditional aktiedepå remains a strong Phase 2 pedagogical case for "the system rewards holding capital".
 
 ### Tjänstepensionsavdrag
@@ -204,7 +204,7 @@ This is where the most material exclusions live.
 
 The assumptions page must include a sober paragraph along these lines:
 
-"Avdragslabbet modellerar ett urval skattereduktioner och avdrag som är centrala för frågan 'vem kan använda systemet'. Modellen inkluderar inte bostadsbidrag, försörjningsstöd, bostadstillägg, barnbidrag, 3:12-reglerna, ISK schablonskatt, reseavdrag, sjuk- och aktivitetsersättning, fackföreningsreduktion, gåvoreduktion eller flera mindre mekanismer. Detta är medvetna förenklingar. För en fullständig bild av hushållets ekonomiska stöd och skattesituation, kontakta Skatteverket, Försäkringskassan, kommunen och en skatterådgivare."
+"Avdragslabbet modellerar ett urval skattereduktioner och avdrag som är centrala för frågan 'vem kan använda systemet'. Modellen inkluderar inte bostadsbidrag, försörjningsstöd, bostadstillägg, barnbidrag, 3:12-reglerna, full ISK/KF-beskattning, reseavdrag, sjuk- och aktivitetsersättning, fackföreningsreduktion, gåvoreduktion eller flera mindre mekanismer. Detta är medvetna förenklingar. För en fullständig bild av hushållets ekonomiska stöd och skattesituation, kontakta Skatteverket, Försäkringskassan, kommunen och en skatterådgivare."
 
 The list is also linked from the assumptions page in a categorized table so users can scan it.
 

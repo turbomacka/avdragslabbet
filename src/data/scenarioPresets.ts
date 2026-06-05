@@ -132,6 +132,10 @@ export function cloneScenarioForSlot(scenario: ScenarioInput, id: string, labelK
     clone.adultMonthlyIncomesSek = [...scenario.adultMonthlyIncomesSek];
   }
 
+  if (scenario.adultIskKfCapitalSek) {
+    clone.adultIskKfCapitalSek = [...scenario.adultIskKfCapitalSek];
+  }
+
   return clone;
 }
 

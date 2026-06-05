@@ -129,6 +129,21 @@ describe("calculateScenario", () => {
     )).toBe(true);
   });
 
+  it("passes separate adult ISK/KF capital values into the capital net", () => {
+    const result = calculateScenario(
+      {
+        ...baseScenario,
+        adultIskKfCapitalSek: [800000, 0],
+        adults: 2,
+        mortgageAmountSek: 1000000
+      },
+      taxRules2026
+    );
+    const interest = result.reductions.find((reduction) => reduction.ruleId === "capitalDeficit");
+
+    expect(interest?.breakdown.iskKfSchablonintakt.toString()).toBe("17750");
+  });
+
   it("requires one monthly income per adult when separate incomes are provided", () => {
     expect(() =>
       calculateScenario(

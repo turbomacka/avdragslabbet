@@ -33,15 +33,16 @@ If a value cannot be confirmed against a primary source, the rule must be flagge
 
 ### Grön teknik
 
-- Primary: https://www.skatteverket.se/privat/fastigheterochbostad/gronteknik.4.676f4884175c97df4192860.html
+- Primary: https://www.skatteverket.se/privat/fastigheterochbostad/gronteknik/safungerarskattereduktionenforgronteknik.4.676f4884175c97df4192870.html
 - Statutory: lag (2020:1066) om skattereduktion för installation av grön teknik
 - Confirmed values for 2026:
   - Solceller (grid-connected solar): 15 % of labour + material cost (lowered from 20 % on 2025-07-01)
   - Lagring av egenproducerad el (battery, must be coupled to solar): 50 %
   - Laddningspunkt elfordon: 50 %
   - Per-person cap: 50 000 SEK per year
+- Eligible cost is labour and material for installations started, completed and paid during the income year. Existing installations are not entered as cost.
 - The app's `existingSolar` input means the battery is treated as connected to an already existing solar installation. Without simultaneous solar cost or `existingSolar`, battery-only input is locked.
-- Retrieved: May 2026
+- Retrieved: 2026-06-05
 
 ### Investeraravdrag
 
@@ -74,7 +75,7 @@ If a value cannot be confirmed against a primary source, the rule must be flagge
   - 300 000 SEK tax-free base for combined ISK, capital insurance and PEPP savings
   - 3.55 % schablonintäkt rate
   - 30 % capital tax rate, giving 1.065 % effective tax above the tax-free base
-- Model use: the UI input "Kapital på ISK eller KF" is treated as household capital base and converted to schablonintäkt for ränteavdragets kapitalnetto. Full ISK/KF declaration mechanics remain outside MVP.
+- Model use: the UI input "Kapital på ISK eller KF" is collected per adult, because the 300 000 SEK tax-free base is personal. Each adult's net schablonintäkt is converted for ränteavdragets kapitalnetto. Full ISK/KF declaration mechanics remain outside MVP.
 - Retrieved: 2026-06-05
 
 ### Jobbskatteavdrag

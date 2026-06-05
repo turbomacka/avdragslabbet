@@ -67,13 +67,13 @@ The app may support explicit side-by-side comparison later, but the MVP keeps co
 
 If the app uses simplified tax calculations, state this clearly.
 
-If the app does **not** model a support mechanism that is materially important to the picture (bostadsbidrag, 3:12, ISK, reseavdrag, etc.), state this clearly on the assumptions page.
+If the app does **not** model a support mechanism that is materially important to the picture (bostadsbidrag, 3:12, full ISK/KF taxation, reseavdrag, etc.), state this clearly on the assumptions page.
 
 Suggested Swedish copy:
 
 "Beräkningen är pedagogiskt förenklad och ska inte användas som deklarationsrådgivning."
 
-"Denna modell beräknar inte alla stöd. Bostadsbidrag, barnbidrag, försörjningsstöd, 3:12-reglerna, ISK-schablonskatt och reseavdrag ingår inte i MVP. Se sidan Antaganden och källor."
+"Denna modell beräknar inte alla stöd. Bostadsbidrag, barnbidrag, försörjningsstöd, 3:12-reglerna, full ISK/KF-beskattning och reseavdrag ingår inte i MVP. Se sidan Antaganden och källor."
 
 ## 7. Keep the app politically sharp but mathematically boring
 

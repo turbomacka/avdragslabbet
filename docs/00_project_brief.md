@@ -41,7 +41,7 @@ It should show:
 - support categories that are locked because the household lacks housing, capital, or income conditions
 - an audit trail per result so any user can verify the math against Skatteverket
 
-It should also disclose, in the assumptions and sources page, the support mechanisms not modelled (bostadsbidrag, försörjningsstöd, bostadstillägg, barnbidrag, 3:12, ISK schablonskatt, reseavdrag, tjänstepensionsavdrag, etc.) so the picture is honest about both directions of selectivity.
+It should also disclose, in the assumptions and sources page, the support mechanisms not modelled or only partially modelled (bostadsbidrag, försörjningsstöd, bostadstillägg, barnbidrag, 3:12, full ISK/KF taxation, reseavdrag, tjänstepensionsavdrag, etc.) so the picture is honest about both directions of selectivity.
 
 ## MVP
 

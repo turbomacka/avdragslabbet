@@ -236,15 +236,17 @@ Two-adult household: up to 100 000 SEK total per year (split per ownership).
 Conditions:
 
 - Installation must be on a residence owned by the claimant
+- The entered cost is for installations started, completed and paid during the income year
+- Only labour and material costs are eligible; equipment/travel/other contractor costs are excluded
 - Not available for rental tenants or BRF-owned installations
-- Battery installation only qualifies when connected to solar installation. In the model this is represented by either simultaneous solar cost or the "existing solar" input.
+- Battery installation only qualifies when connected to solar installation. In the model this is represented by either simultaneous solar cost or the "existing solar" input. Existing solar only unlocks battery eligibility; it does not create a solar deduction for past installations.
 - Material must be purchased from the same firm doing the installation to be eligible
 
-Source: https://www.skatteverket.se/privat/fastigheterochbostad/gronteknik.4.676f4884175c97df4192860.html
+Source: https://www.skatteverket.se/privat/fastigheterochbostad/gronteknik/safungerarskattereduktionenforgronteknik.4.676f4884175c97df4192870.html
 
 Display warning:
 
-"Grön teknik har tre kategorier med olika procentsatser: solceller 15 %, batterilagring 50 %, laddpunkt 50 %. Maxbelopp 50 000 kr per person och år."
+"Grön teknik gäller nya installationer som påbörjas, slutförs och betalas under året. Befintliga solceller kan låsa upp batteriavdrag men ger inget avdrag i sig."
 
 Test cases:
 
@@ -295,7 +297,7 @@ This was the area where the v1 specification was weakest. The correct rule:
 
 - The 30 % / 21 % brytpunkt applies to the **total kapitalunderskott**, not to mortgage interest alone.
 - Kapitalunderskott = capital expenses (mortgage interest, other interest expenses, deductible capital losses) − capital income.
-- In the public UI, "Kapital på ISK eller KF" is converted to 2026 schablonintäkt before it is netted against the deficit: taxable base = max(household ISK/KF capital − 300 000 SEK × adults, 0), schablonintäkt = taxable base × 3.55 %. The corresponding effective tax is 1.065 %, but the MVP uses the schablonintäkt for capital-deficit netting rather than modelling a complete capital-tax return.
+- In the public UI, "Kapital på ISK eller KF" is entered per adult because the tax-free level is personal. Each adult's net schablonintäkt is calculated as taxable base = max(personal ISK/KF capital base − 300 000 SEK, 0), schablonintäkt = taxable base × 3.55 %. The corresponding effective tax is 1.065 %, but the MVP uses the net schablonintäkt for capital-deficit netting rather than modelling a complete capital-tax return.
 - The brytpunkt at 100 000 SEK is per person.
 - 30 % skattereduktion on underskott up to 100 000 SEK per person.
 - 21 % skattereduktion on the part of underskott exceeding 100 000 SEK per person.

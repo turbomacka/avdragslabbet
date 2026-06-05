@@ -86,9 +86,9 @@ export const taxRules2026 = {
       effectiveFrom: "2026-01-01",
       effectiveTo: null,
       source: {
-        name: "Skatteverket: Grön teknik",
-        url: "https://www.skatteverket.se/privat/fastigheterochbostad/gronteknik.4.676f4884175c97df4192860.html",
-        retrievedAt: "2026-05-28"
+        name: "Skatteverket: Så fungerar skattereduktionen för grön teknik",
+        url: "https://www.skatteverket.se/privat/fastigheterochbostad/gronteknik/safungerarskattereduktionenforgronteknik.4.676f4884175c97df4192870.html",
+        retrievedAt: "2026-06-05"
       },
       verificationStatus: "verified",
       notes: "Grid-connected solar installation gives 15 percent of labour and material cost."
@@ -100,9 +100,9 @@ export const taxRules2026 = {
       effectiveFrom: "2026-01-01",
       effectiveTo: null,
       source: {
-        name: "Skatteverket: Grön teknik",
-        url: "https://www.skatteverket.se/privat/fastigheterochbostad/gronteknik.4.676f4884175c97df4192860.html",
-        retrievedAt: "2026-05-28"
+        name: "Skatteverket: Så fungerar skattereduktionen för grön teknik",
+        url: "https://www.skatteverket.se/privat/fastigheterochbostad/gronteknik/safungerarskattereduktionenforgronteknik.4.676f4884175c97df4192870.html",
+        retrievedAt: "2026-06-05"
       },
       verificationStatus: "verified",
       notes: "Storage of self-produced electricity gives 50 percent of labour and material cost."
@@ -114,9 +114,9 @@ export const taxRules2026 = {
       effectiveFrom: "2026-01-01",
       effectiveTo: null,
       source: {
-        name: "Skatteverket: Grön teknik",
-        url: "https://www.skatteverket.se/privat/fastigheterochbostad/gronteknik.4.676f4884175c97df4192860.html",
-        retrievedAt: "2026-05-28"
+        name: "Skatteverket: Så fungerar skattereduktionen för grön teknik",
+        url: "https://www.skatteverket.se/privat/fastigheterochbostad/gronteknik/safungerarskattereduktionenforgronteknik.4.676f4884175c97df4192870.html",
+        retrievedAt: "2026-06-05"
       },
       verificationStatus: "verified",
       notes: "Charging point installation gives 50 percent of labour and material cost."
@@ -128,9 +128,9 @@ export const taxRules2026 = {
       effectiveFrom: "2026-01-01",
       effectiveTo: null,
       source: {
-        name: "Skatteverket: Grön teknik",
-        url: "https://www.skatteverket.se/privat/fastigheterochbostad/gronteknik.4.676f4884175c97df4192860.html",
-        retrievedAt: "2026-05-28"
+        name: "Skatteverket: Så fungerar skattereduktionen för grön teknik",
+        url: "https://www.skatteverket.se/privat/fastigheterochbostad/gronteknik/safungerarskattereduktionenforgronteknik.4.676f4884175c97df4192870.html",
+        retrievedAt: "2026-06-05"
       },
       verificationStatus: "verified",
       notes: "Green technology reduction is capped at 50,000 SEK per person and year."

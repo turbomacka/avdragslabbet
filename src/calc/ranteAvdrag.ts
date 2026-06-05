@@ -29,6 +29,7 @@ export type InterestHouseholdInput = {
   otherCapitalExpenses?: Decimal.Value;
   annualCapitalIncome?: Decimal.Value;
   iskKfCapital?: Decimal.Value;
+  adultIskKfCapital?: Decimal.Value[];
 };
 
 export type InterestBreakdown = {
@@ -130,29 +131,29 @@ export function ranteAvdragForHousehold(
   const mortgageInterest = mortgageAmount.times(interestRate);
   const otherCapitalExpenses = nonNegativeSek(input.otherCapitalExpenses ?? 0);
   const otherAnnualCapitalIncome = nonNegativeSek(input.annualCapitalIncome ?? 0);
-  const iskKf = iskKfSchablon(input.iskKfCapital ?? 0, validatedAdults, ruleSet);
-  const capitalIncome = otherAnnualCapitalIncome.plus(iskKf.schablonintakt);
   const interestShares = splitEqually(mortgageInterest, validatedAdults);
   const otherExpenseShares = splitEqually(otherCapitalExpenses, validatedAdults);
-  const capitalIncomeShares = splitEqually(capitalIncome, validatedAdults);
   const otherAnnualCapitalIncomeShares = splitEqually(otherAnnualCapitalIncome, validatedAdults);
-  const iskKfCapitalShares = splitEqually(iskKf.capital, validatedAdults);
-  const iskKfSchablonShares = splitEqually(iskKf.schablonintakt, validatedAdults);
-  const iskKfTaxShares = splitEqually(iskKf.tax, validatedAdults);
-  const auditConstants = iskKf.capital.greaterThan(0) ? getIskKfAuditConstants(ruleSet) : [];
+  const iskKfPerAdult = buildIskKfPerAdult(input, validatedAdults, ruleSet);
+  const auditConstants = iskKfPerAdult.some((entry) => entry.capital.greaterThan(0))
+    ? getIskKfAuditConstants(ruleSet)
+    : [];
   const reductions = interestShares.map((mortgageInterestShare, index) => {
+    const capitalIncomeShare = otherAnnualCapitalIncomeShares[index].plus(
+      iskKfPerAdult[index].schablonintakt
+    );
     const deficit = kapitalUnderskott(
       mortgageInterestShare,
       otherExpenseShares[index],
-      capitalIncomeShares[index]
+      capitalIncomeShare
     ).deficit;
 
     return ranteAvdrag(deficit, ruleSet, {
       annualCapitalIncome: otherAnnualCapitalIncomeShares[index],
       auditConstants,
-      iskKfCapital: iskKfCapitalShares[index],
-      iskKfSchablonintakt: iskKfSchablonShares[index],
-      iskKfTax: iskKfTaxShares[index],
+      iskKfCapital: iskKfPerAdult[index].capital,
+      iskKfSchablonintakt: iskKfPerAdult[index].schablonintakt,
+      iskKfTax: iskKfPerAdult[index].tax,
       mortgageInterest: mortgageInterestShare,
       otherCapitalExpenses: otherExpenseShares[index]
     });
@@ -171,7 +172,7 @@ export function ranteAvdragForHousehold(
   const assumptions = [
     "assumption.interest.equalSplit",
     "assumption.interest.netCapitalDeficit",
-    ...(iskKf.capital.greaterThan(0) ? ["assumption.interest.iskKfSchablon"] : [])
+    ...(iskKfCapital.greaterThan(0) ? ["assumption.interest.iskKfSchablon"] : [])
   ];
   const baseResult = {
     assumptions,
@@ -219,6 +220,20 @@ function validateAdults(adults: number) {
   }
 
   return adults;
+}
+
+function buildIskKfPerAdult(input: InterestHouseholdInput, adults: number, ruleSet: RuleSet) {
+  if (input.adultIskKfCapital) {
+    if (input.adultIskKfCapital.length !== adults) {
+      throw new Error("adultIskKfCapital length must equal adults");
+    }
+
+    return input.adultIskKfCapital.map((capital) => iskKfSchablon(capital, 1, ruleSet));
+  }
+
+  return splitEqually(nonNegativeSek(input.iskKfCapital ?? 0), adults).map((capital) =>
+    iskKfSchablon(capital, 1, ruleSet)
+  );
 }
 
 function buildAuditEntries(

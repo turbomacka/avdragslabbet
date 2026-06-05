@@ -63,6 +63,8 @@ describe("App", () => {
 
     expect(container?.textContent).toContain("Inkomst vuxen 1");
     expect(container?.textContent).toContain("Inkomst vuxen 2");
+    expect(container?.textContent).toContain("Kapital på ISK/KF vuxen 1");
+    expect(container?.textContent).toContain("Kapital på ISK/KF vuxen 2");
   });
 
   it("loads a selected preset into the editable situation", () => {
@@ -129,6 +131,8 @@ describe("App", () => {
     expect(container?.textContent).toContain("Tjänster i hemmet");
     expect(container?.textContent).toContain("Företagsinvesteringar");
     expect(container?.textContent).toContain("Kapital på ISK eller KF");
+    expect(container?.textContent).toContain("Fyll i kostnader för installationer som påbörjas, slutförs och betalas under inkomståret.");
+    expect(container?.textContent).toContain("Markera bara om solceller redan finns och du fyller i batterikostnad.");
     expect(container?.textContent).toContain("Vanligt fondsparande, ISK/KF och aktier på depå räknas inte här.");
 
     const workDriverButton = Array.from(container?.querySelectorAll("button") ?? []).find(

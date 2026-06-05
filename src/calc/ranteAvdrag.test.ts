@@ -68,6 +68,43 @@ describe("ranteAvdrag", () => {
     );
   });
 
+  it("applies the ISK/KF tax-free level per adult owner instead of per household", () => {
+    const allCapitalOnOneAdult = ranteAvdragForHousehold(
+      {
+        adultIskKfCapital: [800000, 0],
+        interestRate: "0.04",
+        mortgageAmount: 1000000
+      },
+      taxRules2026,
+      2
+    );
+    const capitalSplitAcrossTwoAdults = ranteAvdragForHousehold(
+      {
+        adultIskKfCapital: [400000, 400000],
+        interestRate: "0.04",
+        mortgageAmount: 1000000
+      },
+      taxRules2026,
+      2
+    );
+
+    expectSek(allCapitalOnOneAdult.breakdown.iskKfSchablonintakt, 17750);
+    expectSek(capitalSplitAcrossTwoAdults.breakdown.iskKfSchablonintakt, 7100);
+    expect(allCapitalOnOneAdult.calculatedBeforeTaxCapacityLimit.lt(
+      capitalSplitAcrossTwoAdults.calculatedBeforeTaxCapacityLimit
+    )).toBe(true);
+  });
+
+  it("requires one ISK/KF capital value per adult when separate values are provided", () => {
+    expect(() =>
+      ranteAvdragForHousehold(
+        { adultIskKfCapital: [100000], interestRate: "0.04", mortgageAmount: 1000000 },
+        taxRules2026,
+        2
+      )
+    ).toThrow("adultIskKfCapital length must equal adults");
+  });
+
   it("locks household interest deduction when no interest cost exists", () => {
     const result = ranteAvdragForHousehold(
       { annualCapitalIncome: 0, interestRate: "0.04", mortgageAmount: 0 },
